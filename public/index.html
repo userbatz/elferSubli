@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sublimados ELFER - Pedidos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-content">
+      <h1>Sublimados ELFER</h1>
+      <p>Haz tu pedido de playeras, tazas, pachones y cuadernos personalizados.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>1. Elige el tipo de producto</h2>
+      <div class="product-options">
+        <button class="product-btn" data-producto="Playera">Playeras</button>
+        <button class="product-btn" data-producto="Taza">Tazas</button>
+        <button class="product-btn" data-producto="Pachón">Pachones</button>
+        <button class="product-btn" data-producto="Cuaderno">Cuadernos</button>
+      </div>
+      <p class="selected-product" id="selected-product">Producto seleccionado: Ninguno</p>
+    </section>
+
+    <section class="card">
+      <h2>2. Configura tu producto</h2>
+
+      <!-- Configuración dinámica según producto -->
+      <div id="configuracion-producto">
+        <!-- Para playeras -->
+        <div class="config-block" data-config="Playera">
+          <label for="talla">Talla</label>
+          <select id="talla">
+            <option value="S">S</option>
+            <option value="M" selected>M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+          </select>
+
+          <label for="color-playera">Color de playera</label>
+          <input type="text" id="color-playera" placeholder="Ej. blanca, negra, roja" />
+
+          <label for="cantidad-playera">Cantidad</label>
+          <input type="number" id="cantidad-playera" min="1" value="1" />
+        </div>
+
+        <!-- Para tazas -->
+        <div class="config-block hidden" data-config="Taza">
+          <label for="tipo-taza">Tipo de taza</label>
+          <select id="tipo-taza">
+            <option value="cerámica">Cerámica</option>
+            <option value="mágica">Mágica</option>
+            <option value="metálica">Metálica</option>
+          </select>
+
+          <label for="cantidad-taza">Cantidad</label>
+          <input type="number" id="cantidad-taza" min="1" value="1" />
+        </div>
+
+        <!-- Para pachones -->
+        <div class="config-block hidden" data-config="Pachón">
+          <label for="material-pachon">Material</label>
+          <select id="material-pachon">
+            <option value="plástico">Plástico</option>
+            <option value="metal">Metal</option>
+          </select>
+
+          <label for="cantidad-pachon">Cantidad</label>
+          <input type="number" id="cantidad-pachon" min="1" value="1" />
+        </div>
+
+        <!-- Para cuadernos -->
+        <div class="config-block hidden" data-config="Cuaderno">
+          <label for="tipo-cuaderno">Tipo de cuaderno</label>
+          <select id="tipo-cuaderno">
+            <option value="espiral">Espiral</option>
+            <option value="empastado">Empastado</option>
+          </select>
+
+          <label for="cantidad-cuaderno">Cantidad</label>
+          <input type="number" id="cantidad-cuaderno" min="1" value="1" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Sube tu imagen</h2>
+      <p>Adjunta la imagen que quieres sublimar.</p>
+      <input type="file" id="imagen-input" accept="image/*" />
+
+      <div class="preview-container">
+        <div class="preview-mockup" id="preview-mockup">
+          <div class="mockup-base" id="mockup-base">
+            <!-- Aquí podrías poner una imagen de base de playera/taza -->
+          </div>
+          <img id="preview-image" class="preview-image" alt="Vista previa" />
+        </div>
+        <p class="preview-hint">Vista previa animada de cómo podría verse tu diseño.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. Datos del cliente</h2>
+      <div class="form-grid">
+        <div>
+          <label for="nombre-cliente">Nombre completo *</label>
+          <input type="text" id="nombre-cliente" required placeholder="Tu nombre" />
+        </div>
+        <div>
+          <label for="telefono-cliente">Teléfono / WhatsApp *</label>
+          <input type="tel" id="telefono-cliente" required placeholder="Tu número" />
+        </div>
+        <div>
+          <label for="email-cliente">Correo electrónico *</label>
+          <input type="email" id="email-cliente" required placeholder="tu@correo.com" />
+        </div>
+        <div>
+          <label for="direccion-cliente">Dirección (opcional)</label>
+          <input type="text" id="direccion-cliente" placeholder="Para envíos o referencia" />
+        </div>
+      </div>
+
+      <label for="notas-cliente">Notas adicionales (tallas mixtas, colores, instrucciones, etc.)</label>
+      <textarea id="notas-cliente" rows="3"></textarea>
+    </section>
+
+    <section class="card">
+      <h2>5. Enviar pedido</h2>
+      <button id="btn-enviar" class="btn-primary">Enviar pedido</button>
+      <p id="status-message" class="status-message"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Sublimados ELFER &copy; 2025</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
